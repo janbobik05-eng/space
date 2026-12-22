@@ -16,6 +16,7 @@ import org.lwjgl.glfw.GLFW;
 public class VisualClient implements ClientModInitializer {
     public static boolean esp, fullbright, hud = true;
     public static int crosshair = 0;
+    public static int chSize = 6, chThick = 1, chGap = 3;
     public static int red = 179, green = 107, blue = 255;
     private boolean hadFullbright;
 
@@ -66,24 +67,27 @@ public class VisualClient implements ClientModInitializer {
         int cx = mc.getWindow().getScaledWidth() / 2;
         int cy = mc.getWindow().getScaledHeight() / 2;
         int c = color();
+        int s = chSize, t = chThick, g = chGap;
+        int lo = t / 2, hi = t - lo;
         switch (crosshair) {
             case 1 -> {
-                ctx.fill(cx - 6, cy - 1, cx + 6, cy + 1, c);
-                ctx.fill(cx - 1, cy - 6, cx + 1, cy + 6, c);
+                ctx.fill(cx - s, cy - lo, cx + s, cy + hi, c);
+                ctx.fill(cx - lo, cy - s, cx + hi, cy + s, c);
             }
-            case 2 -> ctx.fill(cx - 2, cy - 2, cx + 2, cy + 2, c);
+            case 2 -> ctx.fill(cx - s / 2 - lo, cy - s / 2 - lo,
+                    cx + s / 2 + hi, cy + s / 2 + hi, c);
             case 3 -> {
-                for (int a = 0; a < 360; a += 15) {
-                    int x = cx + (int) Math.round(Math.cos(Math.toRadians(a)) * 6);
-                    int y = cy + (int) Math.round(Math.sin(Math.toRadians(a)) * 6);
-                    ctx.fill(x, y, x + 1, y + 1, c);
+                for (int a = 0; a < 360; a += 10) {
+                    int x = cx + (int) Math.round(Math.cos(Math.toRadians(a)) * s);
+                    int y = cy + (int) Math.round(Math.sin(Math.toRadians(a)) * s);
+                    ctx.fill(x - lo, y - lo, x + hi, y + hi, c);
                 }
             }
             case 4 -> {
-                ctx.fill(cx - 8, cy - 1, cx - 3, cy + 1, c);
-                ctx.fill(cx + 3, cy - 1, cx + 8, cy + 1, c);
-                ctx.fill(cx - 1, cy - 8, cx + 1, cy - 3, c);
-                ctx.fill(cx - 1, cy + 3, cx + 1, cy + 8, c);
+                ctx.fill(cx - g - s, cy - lo, cx - g, cy + hi, c);
+                ctx.fill(cx + g, cy - lo, cx + g + s, cy + hi, c);
+                ctx.fill(cx - lo, cy - g - s, cx + hi, cy - g, c);
+                ctx.fill(cx - lo, cy + g, cx + hi, cy + g + s, c);
             }
         }
     }
