@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "visualclient",
+  "version": "1.0.0",
+  "name": "Space VisualClient",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.visual.VisualClient"] },
+  "mixins": ["visualclient.mixins.json"],
+  "depends": { "minecraft": "1.21.11", "fabric-api": "*", "fabricloader": ">=0.18.1" }
+}
