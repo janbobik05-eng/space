@@ -15,6 +15,8 @@ import org.lwjgl.glfw.GLFW;
 
 public class VisualClient implements ClientModInitializer {
     public static boolean esp, fullbright, hud = true;
+    public static boolean keys = true, zooming;
+    public static float zoomFactor = 4.0f;
     public static int crosshair = 0;
     public static int chSize = 6, chThick = 1, chGap = 3;
     public static int red = 179, green = 107, blue = 255;
@@ -30,7 +32,12 @@ public class VisualClient implements ClientModInitializer {
                 "key.visualclient.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
                 KeyBinding.Category.create(Identifier.of("visualclient", "main"))));
 
+        KeyBinding zoomKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.visualclient.zoom", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C,
+                KeyBinding.Category.create(Identifier.of("visualclient", "main"))));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            zooming = zoomKey.isPressed() && client.currentScreen == null;
             while (menu.wasPressed()) client.setScreen(new MenuScreen());
             if (client.player == null) return;
             if (fullbright) {
@@ -46,6 +53,7 @@ public class VisualClient implements ClientModInitializer {
             MinecraftClient mc = MinecraftClient.getInstance();
             if (mc.player == null) return;
             drawCrosshair(ctx, mc);
+            drawKeys(ctx, mc);
             if (!hud) return;
             String[] lines = {
                 "Space VisualClient",
@@ -60,6 +68,24 @@ public class VisualClient implements ClientModInitializer {
                         i == 0 ? color() : 0xFFFFFFFF);
             }
         });
+    }
+
+    private static void drawKeys(DrawContext ctx, MinecraftClient mc) {
+        if (!keys) return;
+        int w = mc.getWindow().getScaledWidth();
+        int h = mc.getWindow().getScaledHeight();
+        int x = w - 70, y = h - 60;
+        keyBox(ctx, mc, "W", x + 22, y, mc.options.forwardKey.isPressed());
+        keyBox(ctx, mc, "A", x, y + 22, mc.options.leftKey.isPressed());
+        keyBox(ctx, mc, "S", x + 22, y + 22, mc.options.backKey.isPressed());
+        keyBox(ctx, mc, "D", x + 44, y + 22, mc.options.rightKey.isPressed());
+    }
+
+    private static void keyBox(DrawContext ctx, MinecraftClient mc, String name,
+                               int x, int y, boolean down) {
+        int fill = down ? (color() & 0x00FFFFFF) | 0xCC000000 : 0x88000000;
+        ctx.fill(x, y, x + 20, y + 20, fill);
+        ctx.drawCenteredTextWithShadow(mc.textRenderer, name, x + 10, y + 6, 0xFFFFFFFF);
     }
 
     private static void drawCrosshair(DrawContext ctx, MinecraftClient mc) {
