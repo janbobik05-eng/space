@@ -15,8 +15,8 @@ import org.lwjgl.glfw.GLFW;
 
 public class VisualClient implements ClientModInitializer {
     public static boolean esp, fullbright, hud = true;
-    public static boolean keys = true, zooming;
-    public static float zoomFactor = 4.0f;
+    public static boolean keys = true, blockOutline = true;
+    public static float outlineWidth = 3.0f;
     public static int crosshair = 0;
     public static int chSize = 6, chThick = 1, chGap = 3;
     public static int red = 179, green = 107, blue = 255;
