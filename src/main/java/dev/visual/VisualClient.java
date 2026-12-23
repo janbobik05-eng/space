@@ -32,12 +32,7 @@ public class VisualClient implements ClientModInitializer {
                 "key.visualclient.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
                 KeyBinding.Category.create(Identifier.of("visualclient", "main"))));
 
-        KeyBinding zoomKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.visualclient.zoom", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C,
-                KeyBinding.Category.create(Identifier.of("visualclient", "main"))));
-
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            zooming = zoomKey.isPressed() && client.currentScreen == null;
             while (menu.wasPressed()) client.setScreen(new MenuScreen());
             if (client.player == null) return;
             if (fullbright) {
