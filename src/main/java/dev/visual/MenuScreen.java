@@ -25,8 +25,10 @@ public class MenuScreen extends Screen {
                 () -> VisualClient.fullbright = !VisualClient.fullbright);
         toggle("HUD", lx, y + 48, () -> VisualClient.hud, () -> VisualClient.hud = !VisualClient.hud);
         toggle("Клавиши", lx, y + 72, () -> VisualClient.keys, () -> VisualClient.keys = !VisualClient.keys);
-        valueSlider("Зум (клавиша C)", lx, y + 96, 2, 10, () -> (int) VisualClient.zoomFactor,
-                v -> VisualClient.zoomFactor = v);
+        toggle("Рамка блока", lx, y + 96, () -> VisualClient.blockOutline,
+                () -> VisualClient.blockOutline = !VisualClient.blockOutline);
+        valueSlider("Толщина рамки", lx, y + 120, 1, 8, () -> (int) VisualClient.outlineWidth,
+                v -> VisualClient.outlineWidth = v);
 
         addDrawableChild(ButtonWidget.builder(crosshairLabel(), b -> {
             VisualClient.crosshair = (VisualClient.crosshair + 1) % CROSSHAIRS.length;
