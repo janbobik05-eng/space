@@ -16,25 +16,28 @@ public class MenuScreen extends Screen {
 
     @Override
     protected void init() {
-        int x = width / 2 - 100;
-        int y = height / 2 - 130;
-        toggle("ESP", x, y, () -> VisualClient.esp, () -> VisualClient.esp = !VisualClient.esp);
-        toggle("Fullbright", x, y + 24, () -> VisualClient.fullbright,
+        int lx = width / 2 - 205;
+        int rx = width / 2 + 5;
+        int y = height / 2 - 100;
+
+        toggle("ESP", lx, y, () -> VisualClient.esp, () -> VisualClient.esp = !VisualClient.esp);
+        toggle("Fullbright", lx, y + 24, () -> VisualClient.fullbright,
                 () -> VisualClient.fullbright = !VisualClient.fullbright);
-        toggle("HUD", x, y + 48, () -> VisualClient.hud, () -> VisualClient.hud = !VisualClient.hud);
+        toggle("HUD", lx, y + 48, () -> VisualClient.hud, () -> VisualClient.hud = !VisualClient.hud);
+        toggle("Клавиши", lx, y + 72, () -> VisualClient.keys, () -> VisualClient.keys = !VisualClient.keys);
+        valueSlider("Зум (клавиша C)", lx, y + 96, 2, 10, () -> (int) VisualClient.zoomFactor,
+                v -> VisualClient.zoomFactor = v);
 
         addDrawableChild(ButtonWidget.builder(crosshairLabel(), b -> {
             VisualClient.crosshair = (VisualClient.crosshair + 1) % CROSSHAIRS.length;
             b.setMessage(crosshairLabel());
-        }).dimensions(x, y + 72, 200, 20).build());
-
-        valueSlider("Размер", x, y + 96, 2, 20, () -> VisualClient.chSize, v -> VisualClient.chSize = v);
-        valueSlider("Толщина", x, y + 120, 1, 6, () -> VisualClient.chThick, v -> VisualClient.chThick = v);
-        valueSlider("Зазор", x, y + 144, 0, 12, () -> VisualClient.chGap, v -> VisualClient.chGap = v);
-
-        slider("Красный", x, y + 172, () -> VisualClient.red, v -> VisualClient.red = v);
-        slider("Зелёный", x, y + 196, () -> VisualClient.green, v -> VisualClient.green = v);
-        slider("Синий", x, y + 220, () -> VisualClient.blue, v -> VisualClient.blue = v);
+        }).dimensions(rx, y, 200, 20).build());
+        valueSlider("Размер", rx, y + 24, 2, 20, () -> VisualClient.chSize, v -> VisualClient.chSize = v);
+        valueSlider("Толщина", rx, y + 48, 1, 6, () -> VisualClient.chThick, v -> VisualClient.chThick = v);
+        valueSlider("Зазор", rx, y + 72, 0, 12, () -> VisualClient.chGap, v -> VisualClient.chGap = v);
+        slider("Красный", rx, y + 96, () -> VisualClient.red, v -> VisualClient.red = v);
+        slider("Зелёный", rx, y + 120, () -> VisualClient.green, v -> VisualClient.green = v);
+        slider("Синий", rx, y + 144, () -> VisualClient.blue, v -> VisualClient.blue = v);
     }
 
     private Text crosshairLabel() {
@@ -87,9 +90,9 @@ public class MenuScreen extends Screen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         ctx.fill(0, 0, width, height, 0xAA10051F);
-        ctx.drawCenteredTextWithShadow(textRenderer, title, width / 2, height / 2 - 155,
+        ctx.drawCenteredTextWithShadow(textRenderer, title, width / 2, height / 2 - 125,
                 VisualClient.color());
-        ctx.fill(width / 2 - 100, height / 2 - 142, width / 2 + 100, height / 2 - 140,
+        ctx.fill(width / 2 - 205, height / 2 - 112, width / 2 + 205, height / 2 - 110,
                 VisualClient.color());
         super.render(ctx, mouseX, mouseY, delta);
     }
