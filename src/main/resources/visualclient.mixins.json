@@ -1,2 +1,2 @@
 { "required": true, "package": "dev.visual.mixin", "compatibilityLevel": "JAVA_21",
-  "client": ["GlowMixin", "CrosshairMixin", "ZoomMixin"], "injectors": { "defaultRequire": 1 } }
+  "client": ["GlowMixin", "CrosshairMixin", "OutlineMixin"], "injectors": { "defaultRequire": 1 } }
